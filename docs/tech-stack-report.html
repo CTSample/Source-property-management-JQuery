@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>PropIns (jQuery / jQuery UI) - Tech Stack</title>
+<style>
+:root { --brand:#16324f; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.5 "Segoe UI",Helvetica,Arial,sans-serif; background:#f4f6f9; color:#1d2733; }
+header { background:var(--brand); color:#fff; padding:22px 32px; } header h1 { margin:0 0 4px; font-size:24px; } header p { margin:0; opacity:.9; }
+main { max-width:1100px; margin:24px auto; padding:0 24px 40px; }
+h2 { font-size:18px; margin:30px 0 10px; color:var(--brand); border-bottom:2px solid #d5dbe3; padding-bottom:4px; }
+.kpis,.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+.kpi,.card { background:#fff; border:1px solid #d5dbe3; border-radius:6px; padding:12px 14px; }
+.kpi b,.card b { display:block; font-size:24px; color:var(--brand); } .kpi span,.card span { font-size:12px; color:#5b6a7b; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d5dbe3; margin-bottom:6px; }
+th { background:#e8edf3; text-align:left; padding:7px 10px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+td { padding:6px 10px; border-top:1px solid #e7ebf0; vertical-align:top; } td.n,th.n { text-align:right; font-variant-numeric:tabular-nums; }
+tr.total td { font-weight:700; background:#f0f4f9; }
+.bar { display:inline-block; height:9px; background:var(--brand); border-radius:2px; vertical-align:middle; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; } .ok { background:#e8f5ec; color:#1b6e3c; } .warn { background:#fff6e0; color:#8a5a00; }
+.note { font-size:12px; color:#5b6a7b; margin:4px 0 0; }
+pre { background:#fff; border:1px solid #d5dbe3; padding:12px 16px; border-radius:6px; overflow:auto; font-size:13px; }
+footer { text-align:center; color:#6b7785; font-size:12px; padding:20px; }
+</style>
+</head>
+<body>
+<header><h1>PropIns &mdash; Technology Stack</h1><p>jQuery 1.7.2 / jQuery UI 1.8.24 front end &middot; Python standard library back end &middot; SQLite &middot; report generated 2026-12-15</p></header>
+<main>
+<h2>Request flow</h2>
+<pre>jQuery UI screen  --$.ajax POST /api/&lt;name&gt;--&gt;  dispatch() in server/app.py
+     dispatch: security headers, JSON parse, session lookup (sliding timeout), forced password change, permission check
+     --&gt; service function --&gt; Tx (BEGIN IMMEDIATE) --&gt; SQLite --&gt; JSON result or {error, status}</pre>
+<h2>Front end</h2><table><tr><th>Technology</th><th>Configuration</th><th>Evidence</th></tr><tr><td>jQuery 1.7.2</td><td>Single bundled file <code>www/lib/jquery-1.7.2.min.js</code>; <code>$.ajax</code> with jqXHR / Deferred, event delegation with <code>.live()</code>-free <code>.on()</code> (added in 1.7)</td><td>SHA-256 47b68dce8cb6805ad5b3ea4d27af92a241f4e29a5c12a274c852e4346a0500b4</td></tr><tr><td>jQuery UI 1.8.24 (2012-09-28)</td><td>tabs, dialog, datepicker, button, autocomplete, accordion; smoothness theme</td><td>SHA-256 50ea31c0452a869e41485170ab3ca8d90a7824b99860f4c707c97ed728598a3f; <a href="https://jqueryui.com/changelog/">changelog</a></td></tr><tr><td>Module pattern JavaScript</td><td>One IIFE per screen file, <code>PI</code> namespace, ES3/ES5 syntax (no arrow functions, no let/const)</td><td><code>www/js/*.js</code> pass <code>node --check</code></td></tr><tr><td>Plain CSS</td><td>Fixed sidebar layout, KPI cards, grid tables; no preprocessor</td><td><code>www/css/app.css</code></td></tr></table>
+<h2>Back end</h2><table><tr><th>Technology</th><th>Configuration</th><th>Evidence</th></tr><tr><td>Python 3.10 standard library</td><td><code>http.server.ThreadingHTTPServer</code>; no third-party packages</td><td><code>server/app.py</code>; sandbox ran Python 3.10.12</td></tr><tr><td>Request registry</td><td><code>@api(name, perm)</code>: None = any signed-in user, False = public, string = required permission</td><td><code>server/core.py</code>; authorization tests in <code>tests/test_security.py</code></td></tr><tr><td>Authentication</td><td>PBKDF2-HMAC-SHA256, per-user salt, 120,000 iterations, lockout, sliding session timeout</td><td>tests: salts differ, lockout, session expiry</td></tr><tr><td>Money</td><td>Integer cents; strict regex parser; half-up rounding helpers <code>dec_round</code> (dollars) and <code>round_c</code> (cents)</td><td><code>tests/test_validation.py</code>, <code>tests/test_billing.py</code></td></tr><tr><td>Batch jobs</td><td>Renewal, expiration, fraud scoring, payment, reserve review; recorded in <code>job_runs</code></td><td><code>tests/test_batch_reports.py</code></td></tr></table>
+<h2>Data</h2><table><tr><th>Technology</th><th>Configuration</th><th>Evidence</th></tr><tr><td>SQLite (WAL mode)</td><td>38 tables, foreign keys on, file <code>data/propins.db</code></td><td><code>server/schema.sql</code></td></tr><tr><td>Seed data</td><td>10 users, 120 customers, 147 properties, 165 policies, 59 claims, 1,205 related records; all fictional</td><td><code>server/seed.py --reset</code></td></tr><tr><td>Document storage</td><td>Files on disk under <code>data/documents</code>; extension and size limits, traversal-safe names</td><td>tests: traversal, size, extension</td></tr></table>
+<h2>Security and operations</h2><table><tr><th>Technology</th><th>Configuration</th><th>Evidence</th></tr><tr><td>Network</td><td>Loopback only; <code>make_server</code> exits if the host is not loopback</td><td>integration test checks the binding</td></tr><tr><td>HTTP headers</td><td>CSP <code>default-src &#39;self&#39;</code>, X-Content-Type-Options, frame protection</td><td>integration test</td></tr><tr><td>CSV export</td><td>Leading <code>= + - @</code> neutralised</td><td>report tests</td></tr><tr><td>Errors</td><td>Unexpected errors return a correlation reference; details go to <code>error_log</code></td><td>security tests</td></tr></table>
+<h2>Test tooling</h2><table><tr><th>Technology</th><th>Configuration</th><th>Evidence</th></tr><tr><td>unittest</td><td>118 tests, temp seeded database per class, real HTTP on loopback for integration</td><td>ran in about 6 seconds</td></tr><tr><td>Playwright for Python + headless Chromium</td><td>44 browser checks against a server started on a temp database and random loopback port</td><td><code>tests/ui/run_ui.py</code></td></tr></table>
+<h2>Research notes and limits</h2>
+<p class="note">Web search was unavailable in this session, so version and date facts come from fetching the jQuery UI changelog and the Wikipedia jQuery article directly (<a href="https://en.wikipedia.org/wiki/JQuery">source</a>). Only the 1.8 line dates were used (1.8 on 2010-03-18, 1.8.24 on 2012-09-28). The jQuery blog page returned 404 and was not used. Browser compatibility with period browsers was not tested. Python 3.10 and a modern Chromium are not era-accurate; they are the tooling around the era-accurate front end.</p>
+</main>
+<footer>Tech stack report for <code>Source-property-management-JQuery</code></footer>
+</body>
+</html>

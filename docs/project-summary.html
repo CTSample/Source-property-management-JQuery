@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>PropIns (jQuery / jQuery UI) - Project Summary</title>
+<style>
+:root { --brand:#0b4f8a; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.5 "Segoe UI",Helvetica,Arial,sans-serif; background:#f4f6f9; color:#1d2733; }
+header { background:var(--brand); color:#fff; padding:22px 32px; } header h1 { margin:0 0 4px; font-size:24px; } header p { margin:0; opacity:.9; }
+main { max-width:1100px; margin:24px auto; padding:0 24px 40px; }
+h2 { font-size:18px; margin:30px 0 10px; color:var(--brand); border-bottom:2px solid #d5dbe3; padding-bottom:4px; }
+.kpis,.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+.kpi,.card { background:#fff; border:1px solid #d5dbe3; border-radius:6px; padding:12px 14px; }
+.kpi b,.card b { display:block; font-size:24px; color:var(--brand); } .kpi span,.card span { font-size:12px; color:#5b6a7b; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d5dbe3; margin-bottom:6px; }
+th { background:#e8edf3; text-align:left; padding:7px 10px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+td { padding:6px 10px; border-top:1px solid #e7ebf0; vertical-align:top; } td.n,th.n { text-align:right; font-variant-numeric:tabular-nums; }
+tr.total td { font-weight:700; background:#f0f4f9; }
+.bar { display:inline-block; height:9px; background:var(--brand); border-radius:2px; vertical-align:middle; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; } .ok { background:#e8f5ec; color:#1b6e3c; } .warn { background:#fff6e0; color:#8a5a00; }
+.note { font-size:12px; color:#5b6a7b; margin:4px 0 0; }
+pre { background:#fff; border:1px solid #d5dbe3; padding:12px 16px; border-radius:6px; overflow:auto; font-size:13px; }
+footer { text-align:center; color:#6b7785; font-size:12px; padding:20px; }
+</style>
+</head>
+<body>
+<header><h1>Property Insurance &mdash; jQuery / jQuery UI (AJAX era)</h1><p>Source application modelled on the VB.NET WinForms thick client &middot; UI / front end layer &middot; report generated 2026-12-15</p></header>
+<main>
+<h2>At a glance</h2>
+<div class="kpis">
+<div class="kpi"><b>46</b><span>source files</span></div><div class="kpi"><b>6,520</b><span>total lines</span></div><div class="kpi"><b>5,638</b><span>nonblank, non-comment lines</span></div>
+<div class="kpi"><b>4,543</b><span>application code lines</span></div><div class="kpi"><b>1,095</b><span>test code lines</span></div><div class="kpi"><b>80</b><span>registered API operations</span></div>
+<div class="kpi"><b>38</b><span>database tables</span></div><div class="kpi"><b>25</b><span>UI screens</span></div><div class="kpi"><b>118 + 44</b><span>server tests + browser checks, all passing</span></div></div>
+<p class="note">Counted by <code>python scripts/loc.py</code> over the project, excluding <code>data/</code>, <code>lib/</code> (third-party jQuery files), <code>__pycache__</code> and screenshots. Nothing is generated; all source was written by hand.</p>
+<p class="note"><span class="tag warn">Below target</span> The generator brief asks for about 10,000 lines (8,500&ndash;11,500). This build has 5,638, so it is roughly 56% of the target. The application is functionally complete for the listed areas; it is simply smaller than the brief's size goal.</p>
+<h2>Languages</h2>
+<table><tr><th>Language</th><th class="n">Files</th><th class="n">Lines</th><th class="n">Blank</th><th class="n">Comment</th><th class="n">Code</th><th>Share of code</th></tr><tr><td>Python</td><td class="n">20</td><td class="n">4,444</td><td class="n">629</td><td class="n">95</td><td class="n">3,720</td><td><span class="bar" style="width:66.0%"></span> 66.0%</td></tr><tr><td>JavaScript</td><td class="n">14</td><td class="n">1,544</td><td class="n">84</td><td class="n">35</td><td class="n">1,425</td><td><span class="bar" style="width:25.3%"></span> 25.3%</td></tr><tr><td>SQL</td><td class="n">1</td><td class="n">326</td><td class="n">8</td><td class="n">1</td><td class="n">317</td><td><span class="bar" style="width:5.6%"></span> 5.6%</td></tr><tr><td>CSS</td><td class="n">1</td><td class="n">84</td><td class="n">8</td><td class="n">1</td><td class="n">75</td><td><span class="bar" style="width:1.3%"></span> 1.3%</td></tr><tr><td>HTML</td><td class="n">1</td><td class="n">64</td><td class="n">3</td><td class="n">0</td><td class="n">61</td><td><span class="bar" style="width:1.1%"></span> 1.1%</td></tr><tr><td>INI</td><td class="n">1</td><td class="n">25</td><td class="n">5</td><td class="n">2</td><td class="n">18</td><td><span class="bar" style="width:0.3%"></span> 0.3%</td></tr><tr><td>Batch</td><td class="n">4</td><td class="n">16</td><td class="n">0</td><td class="n">3</td><td class="n">13</td><td><span class="bar" style="width:0.2%"></span> 0.2%</td></tr><tr><td>Shell</td><td class="n">4</td><td class="n">17</td><td class="n">0</td><td class="n">8</td><td class="n">9</td><td><span class="bar" style="width:0.2%"></span> 0.2%</td></tr><tr class="total"><td>Total</td><td class="n">46</td><td class="n">6,520</td><td class="n">737</td><td class="n">145</td><td class="n">5,638</td><td>100%</td></tr></table>
+<h2>Components</h2>
+<table><tr><th>Component</th><th class="n">Files</th><th class="n">Lines</th><th class="n">Code</th></tr><tr><td>Scripts and configuration</td><td class="n">10</td><td class="n">146</td><td class="n">118</td></tr><tr><td>Python server and services</td><td class="n">10</td><td class="n">3,053</td><td class="n">2,547</td></tr><tr><td>Database schema (SQLite)</td><td class="n">1</td><td class="n">326</td><td class="n">317</td></tr><tr><td>Tests (unit, integration, browser)</td><td class="n">9</td><td class="n">1,303</td><td class="n">1,095</td></tr><tr><td>Front end HTML / CSS</td><td class="n">2</td><td class="n">148</td><td class="n">136</td></tr><tr><td>Front end JavaScript (jQuery screens)</td><td class="n">14</td><td class="n">1,544</td><td class="n">1,425</td></tr></table>
+<h2>Seed data (synthetic)</h2>
+<table><tr><th>Entity</th><th class="n">Rows</th></tr><tr><td>Users</td><td class="n">10</td></tr><tr><td>Customers</td><td class="n">120</td></tr><tr><td>Properties</td><td class="n">147</td></tr><tr><td>Policies</td><td class="n">165</td></tr><tr><td>Claims</td><td class="n">59</td></tr><tr><td>Invoices</td><td class="n">143</td></tr><tr><td>Payments</td><td class="n">123</td></tr><tr class="total"><td>Related operational records (all tables other than users, customers, policies)</td><td class="n">1,205</td></tr></table>
+<h2>Architecture</h2>
+<pre>Browser: jQuery 1.7.2 + jQuery UI 1.8.24 screens (tabs, dialogs, datepicker, accordion)
+   |  $.ajax POST JSON + X-Session header
+http.server ThreadingHTTPServer on 127.0.0.1:8085 : static files, security headers, dispatch()
+   |  session -> must_change -> ctx.require(permission) -> service
+Domain services (policy, claims, billing, documents, reports, batch, admin)
+   |  Tx: BEGIN IMMEDIATE / COMMIT / ROLLBACK, audit in the same transaction
+SQLite (WAL), integer-cent money</pre>
+<h2>Verification status</h2>
+<table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>Server unit and integration tests (<code>python -m unittest discover -s tests</code>)</td><td><span class="tag ok">118 passed, 0 skipped</span></td></tr>
+<tr><td>Browser acceptance (Playwright, headless Chromium, <code>tests/ui/run_ui.py</code>)</td><td><span class="tag ok">44 of 44 checks passed</span> login, every menu screen, claim and payment, report and CSV, batch run, audit, least-privilege user, server-down message, restart persistence</td></tr>
+<tr><td>Authorization at the server boundary</td><td><span class="tag ok">Verified</span> a billing clerk calling an admin API directly gets HTTP 403</td></tr>
+<tr><td>Restart persistence</td><td><span class="tag ok">Verified</span> server stopped and restarted during the browser test; sign-in and data survive</td></tr>
+<tr><td>Browsers tested</td><td><span class="tag warn">Chromium only</span> no period browsers (IE 6-9, Firefox 3) were available</td></tr>
+<tr><td>Lines-of-code target</td><td><span class="tag warn">Not met</span> 5,638 of about 10,000</td></tr>
+<tr><td>Defects found by testing and fixed</td><td>cent values rounded as dollars (commissions and cessions 100 times too large); a format-string crash in rating; silent rounding of 3-decimal money input</td></tr></table>
+
+</main>
+<footer>PropIns summary generated from the project by <code>scripts/loc.py</code> and the test runs described above</footer>
+</body>
+</html>

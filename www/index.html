@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>PropIns - Property Insurance Management (jQuery edition)</title>
+<link rel="stylesheet" type="text/css" href="lib/jquery-ui.css">
+<link rel="stylesheet" type="text/css" href="css/app.css">
+</head>
+<body>
+<div id="loginView" class="hidden">
+  <div id="loginBox" class="ui-widget ui-widget-content ui-corner-all">
+    <h1>PropIns</h1>
+    <p class="sub">Property Insurance Management<br>(non-production demo, synthetic data)</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="loginUser">User name</label>
+      <input type="text" id="loginUser" name="username" class="ui-widget-content ui-corner-all">
+      <label for="loginPass">Password</label>
+      <input type="password" id="loginPass" name="password" class="ui-widget-content ui-corner-all">
+      <div id="loginMsg" class="msg-error" role="alert"></div>
+      <button type="submit" id="loginBtn">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <div id="topbar" class="ui-widget-header">
+    <span id="brand">PropIns</span>
+    <span id="userInfo"></span>
+    <span id="topButtons">
+      <button type="button" id="btnPassword">Change password</button>
+      <button type="button" id="btnLogout">Sign out</button>
+    </span>
+  </div>
+  <div id="layout">
+    <ul id="menu"></ul>
+    <div id="content">
+      <div id="statusBar" role="status"></div>
+      <div id="screen"></div>
+    </div>
+  </div>
+</div>
+
+<div id="dialogHost"></div>
+<div id="busy" class="hidden">Working...</div>
+
+<script type="text/javascript" src="lib/jquery-1.7.2.min.js"></script>
+<script type="text/javascript" src="lib/jquery-ui-1.8.24.min.js"></script>
+<script type="text/javascript" src="js/util.js"></script>
+<script type="text/javascript" src="js/api.js"></script>
+<script type="text/javascript" src="js/grid.js"></script>
+<script type="text/javascript" src="js/forms.js"></script>
+<script type="text/javascript" src="js/screens-dashboard.js"></script>
+<script type="text/javascript" src="js/screens-customers.js"></script>
+<script type="text/javascript" src="js/screens-policies.js"></script>
+<script type="text/javascript" src="js/screens-claims.js"></script>
+<script type="text/javascript" src="js/screens-uw.js"></script>
+<script type="text/javascript" src="js/screens-billing.js"></script>
+<script type="text/javascript" src="js/screens-docs.js"></script>
+<script type="text/javascript" src="js/screens-reports.js"></script>
+<script type="text/javascript" src="js/screens-admin.js"></script>
+<script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>
